@@ -1,2 +1,3 @@
 /resume-paused
 *.dSYM/
+/tests/*.dylib

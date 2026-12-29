@@ -11,7 +11,13 @@ install: resume-paused
 uninstall:
 	rm -f $(PREFIX)/bin/resume-paused
 
-clean:
-	rm -rf resume-paused resume-paused.dSYM
+tests/fake_system.dylib: tests/fake_system.c
+	$(CC) $(CFLAGS) -dynamiclib -o $@ $<
 
-.PHONY: install uninstall clean
+test: resume-paused tests/fake_system.dylib
+	tests/run.sh resume-paused tests/fake_system.dylib
+
+clean:
+	rm -rf resume-paused resume-paused.dSYM tests/fake_system.dylib
+
+.PHONY: install uninstall test clean
